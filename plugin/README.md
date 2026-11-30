@@ -16,12 +16,12 @@ Requirements: a paid Claude plan, because artifact storage and Claude inside art
 
 ## What the plugin contains
 
-Three skills and nothing else: `coursekit-setup` (one-step setup), `coursekit-player` (publish or update the player, install courses, act on it from a Claude project) and `coursekit-design` (the rules for writing and changing a course). The player page ships as text files that the skill publishes as an artifact in your account. The plugin adds no MCP server, no hooks and no commands, and runs nothing on your computer.
+Three skills and nothing else: `coursekit-setup` (one-step setup), `coursekit-player` (publish or update the player, install courses, act on it from a Claude project) and `coursekit-design` (the rules for writing and changing a course). The player page ships as text files that the skill publishes as an artifact in your account. That is the whole plugin: three skills and their text files.
 
 ## Data handling
 
 - **Personal data:** Coursekit does not collect personal data. The player uses only the anonymous user id that Claude artifacts provide, to keep each viewer's progress separate.
-- **Data sent elsewhere:** none. Courses, progress and tutor chats are stored only in the database of the player artifact in your own Claude account. Nothing is sent to the publisher or to any other server. The tutor is Claude itself, through your own Claude account.
+- **Data sent elsewhere:** none. Courses, progress and tutor chats are stored only in the database of the player artifact in your own Claude account. Nothing leaves your Claude account and nothing reaches the publisher. The tutor is Claude itself, in your own account.
 - **Retention:** the publisher does not receive or retain any of your data. What the player stores stays in your account until you delete the artifact.
 - **Fetched content:** to run Python, setup copies a pinned runtime pack (Pyodide, checked by version and SHA-256) from a public Coursekit artifact into your player inside Claude. The page loads open-source libraries (KaTeX for maths, pdf.js for reading PDFs you import) and Google Fonts from public CDNs. These requests carry no course or personal data.
 - **Audience:** Coursekit is not directed at children under 18.
