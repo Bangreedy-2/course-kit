@@ -18,6 +18,8 @@ See `docs/publishing.md` for how the landing page, the plugin directory listing 
 
 The newest part of Coursekit is the **player**: one private page in your Claude account that holds all your courses. Describe a course and Claude plans it, designs it and writes it. Ask the course's tutor anything from any page, and it can reshape the course while you learn, with every change checked against strict design rules and undoable. Progress follows you to every device. Share a course as a file. See [docs/player.md](docs/player.md).
 
+Data handling for the plugin: courses, progress and tutor chats stay in the player's database in your own Claude account; nothing is sent to the publisher or any other server. Details in [plugin/README.md](plugin/README.md#data-handling).
+
 Ready-made course files are in `courses/`. The plugin in `plugin/` installs the player and carries the course-design rules as skills.
 
 ## The local app
