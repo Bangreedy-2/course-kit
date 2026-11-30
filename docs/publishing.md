@@ -28,14 +28,15 @@ There is no link that installs a plugin, so step 1 cannot be removed, only short
 
 ## Directory listing
 
-Submit at https://claude.ai/directory/manage → Submit new → Plugin bundle. Source: this repository, plugin path `plugin`. Before submitting, run `claude plugin validate ./plugin`. The directory needs a LICENSE (in `plugin/` or the repository root) and reads the icon at `plugin/.claude-plugin/icon.png` once, at first save.
+Submit at https://claude.ai/directory/manage → Submit new → Plugin bundle. Source: this repository, plugin path `plugin`. Before submitting, run `claude plugin validate ./plugin`. The directory needs a README of at least 40 words in `plugin/` (it is the listing's description), a LICENSE (in `plugin/` or the repository root) and reads the icon at `plugin/.claude-plugin/icon.png` once, at first save.
 
 Listing text to reuse:
 
 - **Name:** Coursekit
 - **Tagline:** Say what you want to learn. Get a whole course that checks your work.
 - **Description:** Coursekit publishes a private course player into your Claude account. Describe a goal and Claude plans a week-by-week programme around your time and deadline, writes lessons with checked practice, runs and tests your code, drills you from memory and keeps your progress on every device. A tutor inside each lesson sees where you are and can reshape the course on request.
-- **Data handling:** courses and progress are stored in the person's own artifact database; nothing is sent to any server of ours.
+- **Description:** the directory shows `plugin/README.md` as the listing's description, so keep the two in step.
+- **Data handling form:** personal data **No**, sends data elsewhere **No**, retention **Not retained**, directed at under-18s **No**. These answers must match the "Data handling" section of `plugin/README.md` word for word in meaning; the review flags "A statement is missing or doesn't match" when they differ or when the README has no such section. If the form has a free-text data statement, paste the "Data handling" section from `plugin/README.md`.
 
 
 ## Not proven yet
