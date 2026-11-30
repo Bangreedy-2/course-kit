@@ -2,19 +2,21 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
 <style>
-/* layout: one column. A large statement, then the setup as a three-step rail where step 2 is the single primary button. */
+/* layout: one column. A plain statement, a short note on why it exists, then the setup as a three-step rail where step 2 is the single primary button. */
 :root { --bg:#f3f1fb; --surface:#ffffff; --ink:#17132b; --muted:#5b567a; --line:#dcd8ee; --accent:#4b2fd6; --on-accent:#ffffff; --mark:#ffd84d; --ok:#11734f;
   --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Figtree",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#100d1f; --surface:#1a1630; --ink:#efecff; --muted:#a9a3cc; --line:#2d2850; --accent:#9d8bff; --on-accent:#120e26; --mark:#ffd84d; --ok:#5fd3a4; color-scheme: dark } }
 :root[data-theme="dark"] { --bg:#100d1f; --surface:#1a1630; --ink:#efecff; --muted:#a9a3cc; --line:#2d2850; --accent:#9d8bff; --on-accent:#120e26; --mark:#ffd84d; --ok:#5fd3a4; color-scheme: dark }
 body { background:var(--bg); color:var(--ink); font:17px/1.55 var(--body); padding-block:3rem 4rem; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)) }
 main { max-width:46rem; margin:0 auto; display:flex; flex-direction:column; gap:2.5rem }
-.brand { font:800 1rem var(--display); letter-spacing:.02em; display:flex; align-items:center; gap:.5rem }
+.brand { font:800 1rem var(--display); letter-spacing:.02em; display:flex; align-items:center; gap:.5rem; flex-wrap:wrap }
 .brand i { width:.9rem; height:.9rem; background:var(--accent); transform:rotate(45deg); border-radius:2px; display:inline-block }
-h1 { font:800 clamp(2.3rem, 7vw, 4rem)/1.02 var(--display); margin:0; text-wrap:balance; letter-spacing:-.02em }
-h1 mark { background:linear-gradient(transparent 62%, var(--mark) 62%); color:inherit }
+.beta { font:600 .8rem var(--body); letter-spacing:0; color:var(--ink); background:var(--mark); color:#17132b; border-radius:999px; padding:.1rem .55rem }
+h1 { font:800 clamp(2.2rem, 6.5vw, 3.6rem)/1.04 var(--display); margin:0; text-wrap:balance; letter-spacing:-.02em }
 .lede { font-size:1.15rem; color:var(--muted); max-width:36rem; margin:0 }
 h2 { font:600 1.35rem var(--display); margin:0 0 .25rem }
+.note { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:1.25rem 1.4rem; display:flex; flex-direction:column; gap:.7rem }
+.note p { margin:0; max-width:38rem }
 .steps { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:1rem; counter-reset:s }
 .steps > li { counter-increment:s; display:grid; grid-template-columns:2.5rem 1fr; gap:1rem; align-items:start }
 .steps > li::before { content:counter(s); font:800 1.5rem/2.5rem var(--display); width:2.5rem; height:2.5rem; text-align:center; border-radius:50%; border:2px solid var(--ink) }
@@ -24,7 +26,7 @@ h2 { font:600 1.35rem var(--display); margin:0 0 .25rem }
 .go { display:inline-flex; align-items:center; gap:.6rem; align-self:flex-start; background:var(--accent); color:var(--on-accent); font:600 1.15rem var(--body); padding:.95rem 1.5rem; border-radius:999px; text-decoration:none; border:0; cursor:pointer }
 .go:hover { filter:brightness(1.08) } .go:focus-visible, .copy:focus-visible { outline:3px solid var(--mark); outline-offset:3px }
 .chip { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:.5rem .6rem .5rem .9rem; align-self:flex-start; max-width:100% }
-.chip code { font:500 .95rem var(--mono); overflow-wrap:anywhere } .copy { font:600 .85rem var(--body); background:transparent; color:var(--accent); border:1px solid var(--line); border-radius:8px; padding:.35rem .7rem; cursor:pointer }
+.chip code, code { font:500 .9rem var(--mono); overflow-wrap:anywhere } .copy { font:600 .85rem var(--body); background:transparent; color:var(--accent); border:1px solid var(--line); border-radius:8px; padding:.35rem .7rem; cursor:pointer }
 .small { font-size:.9rem }
 .get { display:grid; grid-template-columns:repeat(auto-fit, minmax(13rem, 1fr)); gap:1.25rem 2rem; margin:0; padding:0; list-style:none }
 .get li { min-width:0 } .get b { display:block; font:600 1.05rem var(--display); margin-bottom:.15rem } .get span { color:var(--muted); font-size:.95rem }
@@ -35,51 +37,64 @@ a { color:var(--accent) }
 @media (prefers-reduced-motion: no-preference) { .go { transition:filter .15s } }
 </style>
 <main>
-  <div class="brand"><i></i>Coursekit</div>
+  <div class="brand"><i></i>Coursekit <span class="beta">Beta</span></div>
   <div style="display:flex;flex-direction:column;gap:1rem">
-    <h1>Tell Claude what you want to learn. Get a <mark>whole course</mark> that checks your work.</h1>
-    <p class="lede">Coursekit is a course player that lives in your own Claude account. It plans a week-by-week programme around your time and deadline, teaches it, runs your code, drills you from memory and keeps your place on every device.</p>
+    <h1>Ask Claude for a course on anything, then work through it yourself.</h1>
+    <p class="lede">Coursekit lets you ask Claude for a course on anything, then gives you a page with lessons, practice and a plan that you work through yourself, with Claude on hand when you get stuck.</p>
   </div>
 
+  <section class="note">
+    <h2>Why I made it</h2>
+    <p>I worry that we're letting AI do more and more of our thinking. I wanted to use it the other way round, to get better at things myself.</p>
+    <p>So Coursekit is strict on purpose, the way a good tutor is. When you're starting out you can't tell what's safe to skip, so the course decides that for you. Claude explains and gives hints when you ask, but the practice is yours to do.</p>
+  </section>
+
   <section style="display:flex;flex-direction:column;gap:1rem">
-    <h2>Set it up in about two minutes</h2>
+    <h2>Set it up</h2>
     <ol class="steps">
       <li><div>
         <p><b>Add the Coursekit plugin.</b> In Claude, open <b>Customize</b>, then <b>Plugins</b>, choose <b>Add marketplace</b> and paste this:</p>
         <div class="chip"><code id="repo">Bangreedy-2/course-kit</code><button class="copy" id="copy" type="button">Copy</button></div>
-        <p class="small">Then pick Coursekit in the list and press Add. You do this once.</p>
+        <p class="small">Pick Coursekit in the list and press Add. You only do this once. Coursekit is waiting for review in Claude's plugin directory, and once it's listed this step becomes a single Install button.</p>
+        <p class="small">In Claude Code: <code>/plugin marketplace add Bangreedy-2/course-kit</code> then <code>/plugin install coursekit@coursekit</code></p>
       </div></li>
       <li class="main"><div>
-        <p><b>Press the button.</b> It opens Claude with the request already written. Press send, and approve when Claude asks to publish your player.</p>
+        <p><b>Press the button.</b> It opens Claude with the request already typed. Press send, and say yes when Claude asks to publish your course page.</p>
         <a class="go" id="go" href="https://claude.ai/new" target="_blank" rel="noopener">Set up Coursekit <span aria-hidden="true">→</span></a>
-        <p class="small">Claude publishes your private player, adds Python, checks it and gives you the link.</p>
+        <p class="small">Claude makes your private course page, adds Python to it, checks it works and gives you the link.</p>
       </div></li>
       <li><div>
-        <p><b>Start learning.</b> Open your player, press <b>New course</b> and say what you want: “Linear algebra for machine learning, 6 hours a week, exam on 12 March.”</p>
+        <p><b>Ask for a course.</b> Open the page, press <b>New course</b> and say what you want, for example: “Linear algebra for machine learning, 6 hours a week, exam on 12 March.”</p>
       </div></li>
     </ol>
-    <p class="small" style="color:var(--muted);margin:0">Needs a paid Claude plan. Everything stays in your Claude account: no other sign-up, no keys.</p>
+    <p class="small" style="color:var(--muted);margin:0">You need a paid Claude plan. There's nothing else to sign up for and nothing to install on your computer.</p>
   </section>
 
   <hr>
   <section style="display:flex;flex-direction:column;gap:1.25rem">
-    <h2>What you get</h2>
+    <h2>What's on the page</h2>
     <ul class="get">
-      <li><b>A plan sized to you</b><span>Weeks, projects with proof and timed checkpoints, built around your hours and your deadline.</span></li>
-      <li><b>Lessons that check you</b><span>Every lesson ends in practice the page marks, and recall cards that come back on a schedule.</span></li>
-      <li><b>Real code, really run</b><span>Python and JavaScript run in the page. Answers are tested, not eyeballed.</span></li>
-      <li><b>A tutor that sees your place</b><span>Ask in the lesson you are on. The tutor can also reshape the course when you ask.</span></li>
-      <li><b>Your own notes become a course</b><span>Add a PDF or notes and Claude teaches from them, in their order.</span></li>
-      <li><b>Same progress everywhere</b><span>Laptop and phone show the same courses and the same streak.</span></li>
+      <li><b>A plan that remembers</b><span>Weeks built around your hours and deadline. It picks up where you left off, on your laptop or your phone.</span></li>
+      <li><b>Lessons with practice</b><span>Each lesson ends with exercises the page marks, and recall cards come back later so things stick.</span></li>
+      <li><b>Code that runs</b><span>Python and JavaScript run right in the page, and your answers get tested.</span></li>
+      <li><b>Claude when you're stuck</b><span>Ask from the lesson you're on. Claude sees where you are and helps from there.</span></li>
+      <li><b>Your own material</b><span>Add a PDF or your notes and the course follows them.</span></li>
     </ul>
+  </section>
+
+  <section class="note">
+    <h2>It's in beta</h2>
+    <p>Some things will break. If you try it, I'd like to hear what worked and what didn't, and especially from you if there's something you've been meaning to learn for a while and keep putting off.</p>
+    <p><a href="https://github.com/Bangreedy-2/course-kit/issues" target="_blank" rel="noopener">Leave feedback on GitHub</a></p>
   </section>
 
   <section>
     <h2 style="margin-bottom:.75rem">Questions</h2>
-    <details><summary>Which programming languages run in the page?</summary><p>Python, with the usual data libraries, and JavaScript. A course in another language still teaches and checks your understanding; you run that code on your own computer and paste the output.</p></details>
-    <details><summary>Who can see my courses?</summary><p>Only you. Your player is a private page in your account, and your courses and progress are stored with it.</p></details>
-    <details><summary>Can I share a course with a friend?</summary><p>Export it from your player as a file and send it. Your friend sets up their own Coursekit and imports the file. It becomes their copy.</p></details>
-    <details><summary>The button did not write anything in Claude</summary><p>Type this to Claude yourself: <b id="plain"></b></p></details>
+    <details><summary>What happens to my data?</summary><p>Coursekit collects no personal data. Your courses, progress and chats stay in your own Claude account, inside your private course page, and none of it reaches me or anyone else. To run Python, setup copies a pinned Python pack into your page. The page also loads KaTeX (for maths), pdf.js (for PDFs you add) and Google Fonts. None of those requests carry your data. Coursekit isn't meant for anyone under 18.</p></details>
+    <details><summary>Who can see my courses?</summary><p>Only you. The course page is private to your account.</p></details>
+    <details><summary>Can I share a course with a friend?</summary><p>Yes. Export it from your page as a file and send it. Your friend sets up their own Coursekit and imports it, and it becomes their own copy.</p></details>
+    <details><summary>What about languages other than Python?</summary><p>Python and JavaScript run in the page. Courses in other languages still work: you predict what code does, and for bigger tasks you run them on your own computer and paste the result back.</p></details>
+    <details><summary>The button didn't type anything in Claude</summary><p>Type this to Claude yourself: <b id="plain"></b></p></details>
   </section>
 </main>
 <script>
