@@ -1,115 +1,381 @@
 <title>Get Coursekit</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
 <style>
-/* layout: one column. A plain statement, a short note on why it exists, then the setup as a three-step rail where step 2 is the single primary button. */
-:root { --bg:#f3f1fb; --surface:#ffffff; --ink:#17132b; --muted:#5b567a; --line:#dcd8ee; --accent:#4b2fd6; --on-accent:#ffffff; --mark:#ffd84d; --ok:#11734f;
-  --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Figtree",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#100d1f; --surface:#1a1630; --ink:#efecff; --muted:#a9a3cc; --line:#2d2850; --accent:#9d8bff; --on-accent:#120e26; --mark:#ffd84d; --ok:#5fd3a4; color-scheme: dark } }
-:root[data-theme="dark"] { --bg:#100d1f; --surface:#1a1630; --ink:#efecff; --muted:#a9a3cc; --line:#2d2850; --accent:#9d8bff; --on-accent:#120e26; --mark:#ffd84d; --ok:#5fd3a4; color-scheme: dark }
-body { background:var(--bg); color:var(--ink); font:17px/1.55 var(--body); padding-block:3rem 4rem; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)) }
-main { max-width:46rem; margin:0 auto; display:flex; flex-direction:column; gap:2.5rem }
-.brand { font:800 1rem var(--display); letter-spacing:.02em; display:flex; align-items:center; gap:.5rem; flex-wrap:wrap }
-.brand i { width:.9rem; height:.9rem; background:var(--accent); transform:rotate(45deg); border-radius:2px; display:inline-block }
-.beta { font:600 .8rem var(--body); letter-spacing:0; color:var(--ink); background:var(--mark); color:#17132b; border-radius:999px; padding:.1rem .55rem }
-h1 { font:800 clamp(2.2rem, 6.5vw, 3.6rem)/1.04 var(--display); margin:0; text-wrap:balance; letter-spacing:-.02em }
-.lede { font-size:1.15rem; color:var(--muted); max-width:36rem; margin:0 }
-h2 { font:600 1.35rem var(--display); margin:0 0 .25rem }
-.note { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:1.25rem 1.4rem; display:flex; flex-direction:column; gap:.7rem }
-.note p { margin:0; max-width:38rem }
-.steps { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:1rem; counter-reset:s }
-.steps > li { counter-increment:s; display:grid; grid-template-columns:2.5rem 1fr; gap:1rem; align-items:start }
-.steps > li::before { content:counter(s); font:800 1.5rem/2.5rem var(--display); width:2.5rem; height:2.5rem; text-align:center; border-radius:50%; border:2px solid var(--ink) }
-.steps > li.main::before { background:var(--accent); color:var(--on-accent); border-color:var(--accent) }
-.steps > li > div { min-width:0; display:flex; flex-direction:column; gap:.6rem }
-.steps p { margin:0; color:var(--muted) } .steps b { color:var(--ink) }
-.go { display:inline-flex; align-items:center; gap:.6rem; align-self:flex-start; background:var(--accent); color:var(--on-accent); font:600 1.15rem var(--body); padding:.95rem 1.5rem; border-radius:999px; text-decoration:none; border:0; cursor:pointer }
-.go:hover { filter:brightness(1.08) } .go:focus-visible, .copy:focus-visible { outline:3px solid var(--mark); outline-offset:3px }
-.chip { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:.5rem .6rem .5rem .9rem; align-self:flex-start; max-width:100% }
-.chip code, code { font:500 .9rem var(--mono); overflow-wrap:anywhere } .copy { font:600 .85rem var(--body); background:transparent; color:var(--accent); border:1px solid var(--line); border-radius:8px; padding:.35rem .7rem; cursor:pointer }
-.small { font-size:.9rem }
-.get { display:grid; grid-template-columns:repeat(auto-fit, minmax(13rem, 1fr)); gap:1.25rem 2rem; margin:0; padding:0; list-style:none }
-.get li { min-width:0 } .get b { display:block; font:600 1.05rem var(--display); margin-bottom:.15rem } .get span { color:var(--muted); font-size:.95rem }
-hr { border:0; border-top:1px solid var(--line); margin:0 }
-details { border-top:1px solid var(--line); padding:.8rem 0 } details:last-of-type { border-bottom:1px solid var(--line) }
-summary { font-weight:600; cursor:pointer } details p { color:var(--muted); margin:.5rem 0 0; max-width:38rem }
-a { color:var(--accent) }
-@media (prefers-reduced-motion: no-preference) { .go { transition:filter .15s } }
+/* VOICE occasion: a landing page that should make people want to try it
+   IDEA a study desk under a highlighter: the real product screens, with the bits that matter marked in yellow
+   PICTURE a large drawn screen of a lesson where a quiz answer was wrong and the learner asks Claude why
+   COLOUR white ground, near-black ink, highlighter yellow as the big field, one electric blue for actions
+   TYPE Archivo 800 display + Inter text
+   LAYOUT laptop: title across the top of a yellow band, the product screen full width beneath; phone: title, screen, button */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f0f12);--ink:light-dark(#121214,#f2f1ec);--muted:light-dark(#55555e,#a6a6b0);
+--line:light-dark(#e4e2da,#2a2a31);--soft:light-dark(#f6f5f0,#18181d);--card:light-dark(#ffffff,#1c1c22);
+--hl:light-dark(#ffe14a,#ffd83a);--band:light-dark(#ffe14a,#1c1a0e);--bandink:light-dark(#121214,#fff3b0);
+--blue:light-dark(#2449ff,#7f97ff);--onblue:light-dark(#ffffff,#0b0d1c);
+--bad:light-dark(#d8332c,#ff7a70);--badbg:light-dark(#fdecea,#3a1a18);--good:light-dark(#0f7a4c,#5fd3a0);
+--d:"Archivo",system-ui,sans-serif;--b:"Inter",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.55 var(--b);margin:0;overflow-x:clip}
+a{color:var(--blue)}
+.in{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--d);letter-spacing:-.02em;margin:0}
+h1{font-weight:800;font-size:clamp(2.4rem,6.2vw,4.6rem);line-height:1.02;max-width:16ch;text-wrap:balance}
+h2{font-weight:800;font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.05;text-wrap:balance}
+h3{font-weight:700;font-size:1.35rem;line-height:1.15}
+p{margin:0}
+.mk{background:linear-gradient(transparent 58%,var(--hl) 58%);padding:0 .1em}
+
+.hero{background:var(--band);color:var(--bandink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 1.2rem)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-bottom:clamp(2rem,5vw,3.5rem)}
+.logo{display:flex;align-items:center;gap:.55rem;font:800 1.15rem var(--d)}
+.logo i{width:1rem;height:1rem;background:var(--bandink);transform:rotate(45deg);border-radius:2px}
+.beta{font:600 .75rem var(--b);border:1.5px solid currentColor;border-radius:999px;padding:.05rem .5rem}
+nav a{color:inherit;font-weight:600;text-decoration:none}
+nav .links{display:flex;gap:1.25rem;flex-wrap:wrap}
+.herotop{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:2rem 3rem;align-items:end}
+.lede{font-size:clamp(1.05rem,1.6vw,1.2rem);max-width:34rem}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-top:1.4rem}
+.go{display:inline-flex;align-items:center;gap:.5rem;background:var(--blue);color:var(--onblue);font:600 1.1rem var(--b);padding:.95rem 1.5rem;border-radius:999px;text-decoration:none;min-height:48px}
+.go:hover{filter:brightness(1.1)}
+.ghost{color:inherit;font-weight:600;padding:.9rem .4rem;text-decoration:underline;text-underline-offset:4px}
+.fine{font-size:.9rem;margin-top:.8rem;opacity:.85}
+.go:focus-visible,.copy:focus-visible,.ghost:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+.stage{margin-top:clamp(2rem,4vw,3rem)}
+.screen{background:var(--card);color:var(--ink);border:2px solid var(--ink);border-bottom:0;border-radius:16px 16px 0 0;overflow:hidden}
+.bar{display:flex;align-items:center;gap:.5rem;padding:.6rem 1rem;border-bottom:1.5px solid var(--line);font-size:.85rem;color:var(--muted)}
+.bar b{color:var(--ink);font-family:var(--d)}
+.dots{display:flex;gap:5px;margin-right:.4rem}.dots span{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.bar .wk{margin-left:auto;white-space:nowrap}
+.meter{height:6px;width:90px;border-radius:9px;background:var(--line);overflow:hidden;display:inline-block;vertical-align:middle;margin-left:.4rem}.meter i{display:block;height:100%;width:42%;background:var(--blue)}
+.app{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.lesson{padding:clamp(1rem,2.6vw,2rem);display:flex;flex-direction:column;gap:.9rem}
+.crumb{font-size:.85rem;color:var(--muted)}
+.lesson h3{font-size:clamp(1.3rem,2.4vw,1.7rem)}
+.lesson p{color:var(--muted);font-size:.98rem;max-width:36rem}
+.math{font-family:var(--m);font-size:.95rem;background:var(--soft);border-radius:8px;padding:.5rem .7rem;align-self:flex-start;white-space:nowrap}
+.q{border:1.5px solid var(--line);border-radius:12px;padding:1rem;display:flex;flex-direction:column;gap:.6rem}
+.q .qt{font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.opt{border:1.5px solid var(--line);border-radius:9px;padding:.55rem .7rem;font-family:var(--m);font-size:.95rem;display:flex;justify-content:space-between;align-items:center;gap:.3rem}
+.opt.bad{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.verdict{font-size:.9rem;color:var(--bad);font-weight:600}
+.ask{background:var(--soft);border-left:1.5px solid var(--line);padding:clamp(1rem,2.4vw,1.5rem);display:flex;flex-direction:column;gap:.7rem}
+.askh{display:flex;justify-content:space-between;align-items:center;font:700 1rem var(--d)}
+.askh small{font:500 .78rem var(--b);color:var(--muted)}
+.seen{font-size:.78rem;color:var(--muted);display:flex;gap:.35rem;flex-wrap:wrap}
+.seen span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.1rem .5rem}
+.msg{border-radius:14px;padding:.65rem .85rem;font-size:.95rem;max-width:92%}
+.me{align-self:flex-end;background:var(--ink);color:var(--bg);border-bottom-right-radius:4px}
+.cl{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}
+.cl code{font-family:var(--m);font-size:.88rem;background:var(--hl);color:#121214;padding:0 .2rem;border-radius:3px;white-space:nowrap}
+.field{margin-top:auto;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:.55rem .75rem;color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between}
+.field b{color:var(--blue)}
+
+.sec{padding-block:clamp(3.5rem,8vw,6.5rem)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 3rem;align-items:end;margin-bottom:clamp(2rem,4vw,3rem)}
+.head p{color:var(--muted);font-size:1.08rem;max-width:34rem}
+.rows{display:flex;flex-direction:column;gap:clamp(2.5rem,6vw,4.5rem)}
+.row{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:2rem 4rem;align-items:center}
+.row:nth-child(even) .txt{order:2}
+.txt{display:flex;flex-direction:column;gap:.8rem}
+.txt p{color:var(--muted);font-size:1.05rem;max-width:30rem}
+.txt .say{font-weight:600;color:var(--ink)}
+.vis{background:var(--soft);border-radius:20px;padding:clamp(1rem,3vw,2rem);display:flex;flex-direction:column;gap:.8rem}
+.pane{background:var(--card);border:1.5px solid var(--ink);border-radius:12px;padding:1rem;display:flex;flex-direction:column;gap:.55rem}
+.pane .t{font:700 .95rem var(--d);display:flex;justify-content:space-between;gap:.5rem}
+.pane .t small{font:500 .8rem var(--b);color:var(--muted)}
+.ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.35rem;font-size:.95rem}
+.ol li{display:flex;gap:.6rem;align-items:center;padding:.4rem .55rem;border-radius:8px}
+.ol .n{font-family:var(--m);font-size:.8rem;color:var(--muted);width:1.8rem;flex:none}
+.ol .done{color:var(--muted);text-decoration:line-through}
+.ol .new{background:var(--hl);color:#121214;font-weight:600}
+.ol .new .n{color:#121214}
+.tag{margin-left:auto;font-size:.75rem;font-weight:600;white-space:nowrap}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.mini{border-radius:12px;padding:1rem;display:flex;flex-direction:column;gap:.45rem;border:1.5px solid var(--ink);min-height:150px}
+.mini .k{font-size:.75rem;opacity:.75}
+.mini .h{font-size:1.15rem;line-height:1.15}
+.mini .l{height:7px;border-radius:4px;background:currentColor;opacity:.18}
+.mini.a{background:var(--card);font-family:var(--b)}
+.mini.a .h{font-weight:700}
+.mini.b{background:#1d2b24;color:#e9f1e6;font-family:Georgia,"Times New Roman",serif;border-color:#1d2b24}
+.mini.b .h{font-style:italic}
+.mini.b .acc{width:38%;height:7px;border-radius:4px;background:#e7b75b}
+.chg{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.chg li{display:flex;align-items:center;gap:.75rem;padding:.65rem 0;border-top:1px solid var(--line);font-size:.93rem}
+.chg li:first-child{border-top:0}
+.chg time{font-family:var(--m);font-size:.8rem;color:var(--muted);white-space:nowrap}
+.chg span{flex:1}
+.ub{flex:none!important;font:600 .82rem var(--b);border:1.5px solid var(--ink);border-radius:999px;padding:.25rem .7rem;white-space:nowrap}
+.chk{font-size:.82rem;color:var(--good);font-weight:600}
+
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+.card{border:1.5px solid var(--ink);border-radius:16px;padding:1.25rem;display:flex;flex-direction:column;gap:.75rem;background:var(--card)}
+.card p{color:var(--muted);font-size:.98rem}
+.weeks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.weeks i{height:34px;border-radius:5px;background:var(--line)}
+.weeks i.f{background:var(--ink)}
+.weeks i.h{background:var(--hl);outline:2px solid var(--ink)}
+.resume{font-size:.85rem;background:var(--soft);border-radius:8px;padding:.45rem .6rem}
+.code{font-family:var(--m);font-size:.84rem;background:#16161b;color:#e9e9ef;border-radius:10px;padding:.7rem .8rem;line-height:1.6;overflow-x:auto;white-space:pre}
+.code .o{color:#8ff0b8}.code .c{color:#8c8ca0}
+.file{display:flex;align-items:center;gap:.7rem;background:var(--soft);border-radius:10px;padding:.6rem .7rem;font-size:.9rem}
+.file .ic{width:34px;height:42px;flex:none;border:1.5px solid var(--ink);border-radius:4px;background:var(--card);font:700 .6rem var(--b);display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px}
+
+.why{background:var(--ink);color:var(--bg)}
+.why .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:2rem 4rem;align-items:start}
+.why p{font-size:1.15rem;line-height:1.6;opacity:.9}
+.why .pp{display:flex;flex-direction:column;gap:1rem}
+.why .mk{color:#121214;background:var(--hl)}
+
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;counter-reset:s}
+.steps li{counter-increment:s;border-top:3px solid var(--ink);padding-top:1rem;display:flex;flex-direction:column;gap:.7rem}
+.steps li::before{content:counter(s);font:800 2.6rem/1 var(--d)}
+.steps li.main{border-top-color:var(--blue)}
+.steps li.main::before{color:var(--blue)}
+.steps p{color:var(--muted)}.steps b{color:var(--ink)}
+.chip{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;background:var(--soft);border-radius:10px;padding:.45rem .5rem .45rem .8rem;align-self:flex-start;max-width:100%}
+.chip code,.cc{font:500 .88rem var(--m);overflow-wrap:anywhere}
+.copy{font:600 .85rem var(--b);background:var(--card);color:var(--ink);border:1.5px solid var(--ink);border-radius:8px;padding:.35rem .75rem;cursor:pointer;min-height:36px}
+.small{font-size:.88rem;color:var(--muted)}
+
+.beta2{background:var(--band);color:var(--bandink);border-radius:20px;padding:clamp(1.5rem,4vw,2.5rem);display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:1.25rem 2rem;align-items:center}
+.beta2 p{font-size:1.08rem;max-width:40rem;margin-top:.6rem}
+.dark{display:inline-flex;align-items:center;justify-self:start;background:var(--bandink);color:var(--band);font-weight:600;padding:.85rem 1.3rem;border-radius:999px;text-decoration:none;white-space:nowrap}
+.faq{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:1.5rem 4rem;margin-top:clamp(3rem,7vw,5rem)}
+details{border-top:1.5px solid var(--line);padding:1rem 0}details:last-of-type{border-bottom:1.5px solid var(--line)}
+summary{font-weight:600;cursor:pointer;font-size:1.05rem}
+details p{color:var(--muted);margin-top:.6rem;max-width:40rem}
+footer{border-top:1.5px solid var(--line);padding-block:2rem calc(2rem + env(safe-area-inset-bottom,0px));font-size:.9rem;color:var(--muted)}
+footer .in{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+@media(max-width:900px){
+.herotop,.head,.row,.why .in,.faq{grid-template-columns:minmax(0,1fr)}
+.row:nth-child(even) .txt{order:0}
+.grid3,.steps{grid-template-columns:minmax(0,1fr)}
+.beta2{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:720px){
+.app{grid-template-columns:minmax(0,1fr)}
+.ask{border-left:0;border-top:1.5px solid var(--line)}
+.bar .site{display:none}
+}
+@media(max-width:460px){
+.opts,.duo{grid-template-columns:minmax(0,1fr)}
+nav .links a:not(.keep){display:none}
+.meter{display:none}
+}
+@media(prefers-reduced-motion:no-preference){.go,.dark{transition:filter .15s}}
 </style>
-<main>
-  <div class="brand"><i></i>Coursekit <span class="beta">Beta</span></div>
-  <div style="display:flex;flex-direction:column;gap:1rem">
-    <h1>Ask Claude for a course on anything, then work through it yourself.</h1>
-    <p class="lede">Coursekit lets you ask Claude for a course on anything, then gives you a page with lessons, practice and a plan that you work through yourself, with Claude on hand when you get stuck.</p>
-  </div>
 
-  <section class="note">
-    <h2>Why I made it</h2>
-    <p>I worry that we're letting AI do more and more of our thinking. I wanted to use it the other way round, to get better at things myself.</p>
-    <p>So Coursekit is strict on purpose, the way a good tutor is. When you're starting out you can't tell what's safe to skip, so the course decides that for you. Claude explains and gives hints when you ask, but the practice is yours to do.</p>
-  </section>
-
-  <section style="display:flex;flex-direction:column;gap:1rem">
-    <h2>Set it up</h2>
-    <ol class="steps">
-      <li><div>
-        <p><b>Add the Coursekit plugin.</b> In Claude, open <b>Customize</b>, then <b>Plugins</b>, choose <b>Add marketplace</b> and paste this:</p>
-        <div class="chip"><code id="repo">Bangreedy-2/course-kit</code><button class="copy" id="copy" type="button">Copy</button></div>
-        <p class="small">Pick Coursekit in the list and press Add. You only do this once. Coursekit is waiting for review in Claude's plugin directory, and once it's listed this step becomes a single Install button.</p>
-        <p class="small">In Claude Code: <code>/plugin marketplace add Bangreedy-2/course-kit</code> then <code>/plugin install coursekit@coursekit</code></p>
-      </div></li>
-      <li class="main"><div>
-        <p><b>Press the button.</b> It opens Claude with the request already typed. Press send, and say yes when Claude asks to publish your course page.</p>
-        <a class="go" id="go" href="https://claude.ai/new" target="_blank" rel="noopener">Set up Coursekit <span aria-hidden="true">→</span></a>
-        <p class="small">Claude makes your private course page, adds Python to it, checks it works and gives you the link.</p>
-      </div></li>
-      <li><div>
-        <p><b>Ask for a course.</b> Open the page, press <b>New course</b> and say what you want, for example: “Linear algebra for machine learning, 6 hours a week, exam on 12 March.”</p>
-      </div></li>
-    </ol>
-    <p class="small" style="color:var(--muted);margin:0">You need a paid Claude plan. There's nothing else to sign up for and nothing to install on your computer.</p>
-  </section>
-
-  <hr>
-  <section style="display:flex;flex-direction:column;gap:1.25rem">
-    <h2>What's on the page</h2>
-    <ul class="get">
-      <li><b>A plan that remembers</b><span>Weeks built around your hours and deadline. It picks up where you left off, on your laptop or your phone.</span></li>
-      <li><b>Lessons with practice</b><span>Each lesson ends with exercises the page marks, and recall cards come back later so things stick.</span></li>
-      <li><b>Code that runs</b><span>Python and JavaScript run right in the page, and your answers get tested.</span></li>
-      <li><b>Your own material</b><span>Add a PDF or your notes and the course follows them.</span></li>
-    </ul>
-  </section>
-
-  <section style="display:flex;flex-direction:column;gap:1.25rem">
-    <div>
-      <h2>Asking Claude while you learn</h2>
-      <p style="margin:0;color:var(--muted);max-width:38rem">Every page has an Ask button. Claude sees the course, the lesson you're on and your answers, so you can ask about what's in front of you without explaining it first.</p>
+<header class="hero">
+  <div class="in">
+    <nav>
+      <div class="logo"><i></i>Coursekit <span class="beta">Beta</span></div>
+      <div class="links"><a href="#how">How it works</a><a href="#setup" class="keep">Set it up</a><a href="https://github.com/Bangreedy-2/course-kit" target="_blank" rel="noopener">GitHub</a></div>
+    </nav>
+    <div class="herotop">
+      <h1>Ask Claude for a course on anything. Then do the learning yourself.</h1>
+      <div>
+        <p class="lede">You say what you want to learn. Claude builds you a page with lessons, practice and a plan that remembers where you left off. You work through it, and Claude is there when you get stuck.</p>
+        <div class="cta">
+          <a class="go" href="#setup">Get Coursekit <span aria-hidden="true">→</span></a>
+          <a class="ghost" href="#how">See how it works</a>
+        </div>
+        <p class="fine">Works with a paid Claude plan. Nothing else to sign up for.</p>
+      </div>
     </div>
-    <ul class="get">
-      <li><b>“Why was that wrong?”</b><span>Ask about the quiz or task you just did. Claude sees what you answered and walks you through where it went off.</span></li>
-      <li><b>Change what you're learning</b><span>Ask for another lesson on the part that didn't click, more practice, a harder task or a different example. The course changes in place.</span></li>
-      <li><b>Change how it looks</b><span>Ask for other fonts or colours, a different layout, or a small interactive widget such as a chart you can drag around.</span></li>
-      <li><b>Undo anything</b><span>Each change is checked against the course's rules and listed under Course options, where you can undo it.</span></li>
-    </ul>
+
+    <div class="stage" aria-label="Example: a lesson where the learner got a question wrong and asks Claude why">
+      <div class="screen">
+        <div class="bar"><span class="dots"><span></span><span></span><span></span></span><b>Linear algebra for ML</b><span class="site">· your private course page</span><span class="wk">Week 2 of 6<span class="meter"><i></i></span></span></div>
+        <div class="app">
+          <div class="lesson">
+            <div class="crumb">Lesson 7 · Eigenvectors</div>
+            <h3>What a matrix does to its favourite directions</h3>
+            <p>An eigenvector of A is a vector that A only stretches. It keeps its direction, and the stretch factor is the eigenvalue.</p>
+            <div class="math">A v = λ v</div>
+            <div class="q">
+              <div class="qt">Practice 3 of 5. If A v = 3v, what is A(2v)?</div>
+              <div class="opts"><div class="opt">2v</div><div class="opt bad">3v <span aria-hidden="true">✕</span></div><div class="opt">6v</div></div>
+              <div class="verdict">Not quite. Try again.</div>
+            </div>
+          </div>
+          <div class="ask">
+            <div class="askh">Ask <small>sees this lesson</small></div>
+            <div class="seen"><span>Lesson 7</span><span>Your answer: 3v</span><span>Week 2</span></div>
+            <div class="msg me">Why was that wrong?</div>
+            <div class="msg cl">You kept the 3 and dropped the 2. A is linear, so <code>A(2v) = 2·(Av)</code>. What is Av here? Try the question again with that.</div>
+            <div class="msg me">oh. so double it</div>
+            <div class="field">Ask about this page… <b>↵</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="sec" id="how">
+    <div class="in">
+      <div class="head">
+        <h2>Claude sees what you see, so you can just ask.</h2>
+        <p>Every page has an Ask button. Claude knows the course, the lesson you're on and what you answered, so you never have to explain where you are first.</p>
+      </div>
+      <div class="rows">
+        <div class="row">
+          <div class="txt">
+            <h3>Change what you're learning</h3>
+            <p>Something didn't click? Ask for another lesson on it, more practice, a harder task or a different example. The course changes in place, and the work you've already done stays.</p>
+            <p class="say">“I'm lost, add a lesson on determinants before this one.”</p>
+          </div>
+          <div class="vis">
+            <div class="pane">
+              <div class="t">Week 2 <small>after your ask</small></div>
+              <ul class="ol">
+                <li class="done"><span class="n">5</span>Matrices as transformations</li>
+                <li class="done"><span class="n">6</span>Solving A x = b</li>
+                <li class="new"><span class="n">6b</span>Determinants, by picture<span class="tag">New</span></li>
+                <li><span class="n">7</span>Eigenvectors</li>
+                <li><span class="n">8</span>Diagonalisation</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="txt">
+            <h3>Change how it looks</h3>
+            <p>Each course has its own design. Ask for other fonts or colours, a different layout, or a small interactive widget, like a chart you can drag around. It's your page to study from.</p>
+            <p class="say">“Make it dark green and use a serif for the lessons.”</p>
+          </div>
+          <div class="vis">
+            <div class="duo">
+              <div class="mini a"><span class="k">Before</span><span class="h">Lesson 7: Eigenvectors</span><span class="l"></span><span class="l" style="width:80%"></span><span class="l" style="width:60%"></span></div>
+              <div class="mini b"><span class="k">After</span><span class="h">Lesson 7: Eigenvectors</span><span class="acc"></span><span class="l"></span><span class="l" style="width:70%"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="txt">
+            <h3>Undo anything</h3>
+            <p>Every change Claude makes is checked against the course's rules first, so the page stays readable and nothing you need goes missing. Each one is listed under Course options, where you can undo it.</p>
+          </div>
+          <div class="vis">
+            <div class="pane">
+              <div class="t">Changes and undo <small>Course options</small></div>
+              <ul class="chg">
+                <li><time>09:42</time><span>Added lesson 6b, Determinants</span><span class="ub">Undo</span></li>
+                <li><time>09:40</time><span>Dark green theme, serif lessons</span><span class="ub">Undo</span></li>
+                <li><time>Mon</time><span>Two more practice questions in lesson 5</span><span class="ub">Undo</span></li>
+              </ul>
+              <span class="chk">✓ Each change passed the page check</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section class="note">
-    <h2>It's in beta</h2>
-    <p>Some things will break. If you try it, I'd like to hear what worked and what didn't, and especially from you if there's something you've been meaning to learn for a while and keep putting off.</p>
-    <p><a href="https://github.com/Bangreedy-2/course-kit/issues" target="_blank" rel="noopener">Leave feedback on GitHub</a></p>
+  <section class="sec" style="padding-top:0">
+    <div class="in">
+      <div class="head">
+        <h2>Everything a course needs, on one page.</h2>
+        <p>Tell it how much time you have and when your deadline is. It plans around that.</p>
+      </div>
+      <div class="grid3">
+        <div class="card">
+          <h3>A plan that remembers</h3>
+          <div class="weeks" aria-hidden="true"><i class="f"></i><i class="h"></i><i></i><i></i><i></i><i></i></div>
+          <div class="resume">Pick up where you left off: <b>Lesson 7, question 3</b></div>
+          <p>Weeks built around your hours. Same place on your laptop and your phone.</p>
+        </div>
+        <div class="card">
+          <h3>Code that actually runs</h3>
+<div class="code"><span class="c"># practice 2: check your answer</span>
+import numpy as np
+A = np.array([[2, 1], [1, 2]])
+print(np.linalg.eigvals(A))
+<span class="o">[3. 1.]</span></div>
+          <p>Python and JavaScript run right in the page, and your answers get tested.</p>
+        </div>
+        <div class="card">
+          <h3>Learn from your own material</h3>
+          <div class="file"><span class="ic">PDF</span><span><b>week3-notes.pdf</b><br><span class="small">The course follows your notes, in their order</span></span></div>
+          <p>Add lecture notes or a PDF and the course is built from them. Recall cards come back later so things stick.</p>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section>
-    <h2 style="margin-bottom:.75rem">Questions</h2>
-    <details><summary>What happens to my data?</summary><p>Coursekit collects no personal data. Your courses, progress and chats stay in your own Claude account, inside your private course page, and none of it reaches me or anyone else. To run Python, setup copies a pinned Python pack into your page. The page also loads KaTeX (for maths), pdf.js (for PDFs you add) and Google Fonts. None of those requests carry your data. Coursekit isn't meant for anyone under 18.</p></details>
-    <details><summary>Who can see my courses?</summary><p>Only you. The course page is private to your account.</p></details>
-    <details><summary>Can I share a course with a friend?</summary><p>Yes. Export it from your page as a file and send it. Your friend sets up their own Coursekit and imports it, and it becomes their own copy.</p></details>
-    <details><summary>What about languages other than Python?</summary><p>Python and JavaScript run in the page. Courses in other languages still work: you predict what code does, and for bigger tasks you run them on your own computer and paste the result back.</p></details>
-    <details><summary>The button didn't type anything in Claude</summary><p>Type this to Claude yourself: <b id="plain"></b></p></details>
+  <section class="sec why">
+    <div class="in">
+      <h2>Why I made it <span class="mk">strict</span>.</h2>
+      <div class="pp">
+        <p>I worry that we're letting AI do more and more of our thinking. I wanted to use it the other way round, to get better at things myself.</p>
+        <p>So Coursekit is strict on purpose, the way a good tutor is. When you're starting out you can't tell what's safe to skip, so the course decides that for you. A lesson only counts once you've got every practice question right. Claude explains and gives hints when you ask, but the practice is yours to do.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="setup">
+    <div class="in">
+      <div class="head">
+        <h2>Set it up in a couple of minutes.</h2>
+        <p>Everything lives in your own Claude account. You need a paid Claude plan, and there's nothing to install on your computer.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <p><b>Add the Coursekit plugin.</b> In Claude, open Customize, then Plugins, choose Add marketplace and paste:</p>
+          <div class="chip"><code id="repo">Bangreedy-2/course-kit</code><button class="copy" id="copy" type="button">Copy</button></div>
+          <p class="small">Pick Coursekit and press Add. It's waiting for review in Claude's plugin directory, and once it's listed this becomes one Install button.</p>
+          <p class="small">Claude Code: <span class="cc">/plugin marketplace add Bangreedy-2/course-kit</span> then <span class="cc">/plugin install coursekit@coursekit</span></p>
+        </li>
+        <li class="main">
+          <p><b>Press the button.</b> Claude opens with the request already typed. Press send, and say yes when it asks to publish your course page.</p>
+          <a class="go" id="go" href="https://claude.ai/new" target="_blank" rel="noopener" style="align-self:flex-start">Set up Coursekit <span aria-hidden="true">→</span></a>
+          <p class="small">Claude makes your private course page, adds Python, checks it works and gives you the link.</p>
+        </li>
+        <li>
+          <p><b>Ask for a course.</b> Open your page, press New course and say what you want:</p>
+          <p style="font-weight:600">“Linear algebra for machine learning, 6 hours a week, exam on 12 March.”</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="in">
+      <div class="beta2">
+        <div>
+          <h2>It's in beta. Tell me what breaks.</h2>
+          <p>If you try it, I'd like to hear what worked and what didn't. Especially if there's something you've been meaning to learn for ages and keep putting off.</p>
+        </div>
+        <a class="dark" href="https://github.com/Bangreedy-2/course-kit/issues" target="_blank" rel="noopener">Leave feedback</a>
+      </div>
+
+      <div class="faq">
+        <h2>Questions</h2>
+        <div>
+          <details><summary>What happens to my data?</summary><p>Coursekit collects no personal data. Your courses, progress and chats stay in your own Claude account, inside your private course page, and none of it reaches me or anyone else. To run Python, setup copies a pinned Python pack into your page. The page also loads KaTeX (for maths), pdf.js (for PDFs you add) and Google Fonts. None of those requests carry your data. Coursekit isn't meant for anyone under 18.</p></details>
+          <details><summary>Who can see my courses?</summary><p>Only you. The course page is private to your account.</p></details>
+          <details><summary>Can I share a course with a friend?</summary><p>Yes. Export it from your page as a file and send it. Your friend sets up their own Coursekit and imports it, and it becomes their own copy.</p></details>
+          <details><summary>What about languages other than Python?</summary><p>Python and JavaScript run in the page. Courses in other languages still work: you predict what code does, and for bigger tasks you run them on your own computer and paste the result back.</p></details>
+          <details><summary>The button didn't type anything in Claude</summary><p>Type this to Claude yourself: <b id="plain"></b></p></details>
+        </div>
+      </div>
+    </div>
   </section>
 </main>
+
+<footer><div class="in"><span>Coursekit · MIT licensed · beta</span><a href="https://github.com/Bangreedy-2/course-kit" target="_blank" rel="noopener">Source on GitHub</a></div></footer>
+
 <script>
+{
 const PROMPT = "Set up Coursekit for me. Use the Coursekit plugin's setup skill: publish my private Coursekit player, add Python, check it and give me the link. If the Coursekit plugin is not installed, tell me to add it first: Customize, Plugins, Add marketplace, Bangreedy-2/course-kit.";
 document.getElementById("go").href = "https://claude.ai/new?q=" + encodeURIComponent(PROMPT);
 document.getElementById("plain").textContent = "Set up Coursekit for me.";
@@ -119,4 +385,5 @@ document.getElementById("copy").addEventListener("click", e => {
   const select = () => { const r = document.createRange(); r.selectNodeContents(document.getElementById("repo")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected"; };
   try { navigator.clipboard.writeText(t).then(done, select); } catch (err) { select(); }
 });
+}
 </script>
